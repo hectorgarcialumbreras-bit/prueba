@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba</title>
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --text: #14231c;
+    --accent: #1f6f50;
+    --accent-text: #ffffff;
+    --card: #ffffff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101a15;
+      --text: #e8f2ec;
+      --accent: #4fc08d;
+      --accent-text: #08130e;
+      --card: #18261f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101a15;
+    --text: #e8f2ec;
+    --accent: #4fc08d;
+    --accent-text: #08130e;
+    --card: #18261f;
+  }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  main {
+    background: var(--card);
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    text-align: center;
+    width: min(90%, 420px);
+  }
+  h1 { font-size: 3rem; margin: 0 0 1.5rem; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: 0;
+    border-radius: 10px;
+    padding: 0.8rem 1.6rem;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  #mensaje { margin: 1.5rem 0 0; font-size: 1.25rem; min-height: 1.5em; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Hola</h1>
+    <button id="login" type="button">Iniciar sesión</button>
+    <p id="mensaje" aria-live="polite"></p>
+  </main>
+  <script>
+    document.getElementById("login").addEventListener("click", function () {
+      document.getElementById("mensaje").textContent = "Bienvenido a la prueba";
+    });
+  </script>
+</body>
+</html>
